@@ -1,0 +1,212 @@
+# Query: banner
+# ContextLines: 1
+
+76 results - 16 files
+
+api/app/models/label.model.js:
+  21          type: String,
+  22:         enum: ["brand",'banner'],
+  23:         default: "banner"
+  24      },
+
+api/app/services/label.service.js:
+   4      validateLabelData = (data, is_edit = false) => {
+   5:         // title, image, link,  type: [banner, brand], status: [active, inactive]
+   6          let err = {};
+
+  24  
+  25:             if(data.type !== 'banner' || data.type !== 'brand'){
+  26                  delete  err['type'];
+  27              } else {
+  28:                 err['type'] = "Either Brand or banner is only allowed as a type";
+  29              }
+
+ecom-web/src/component/cms/sidebar.component.js:
+  22                              </NavLink>
+  23:                             <NavLink className="nav-link" to="/admin/banner">
+  24                                  <div className="sb-nav-link-icon">
+
+  26                                  </div>
+  27:                                 Banner
+  28                              </NavLink>
+
+ecom-web/src/pages/cms/admin/index.js:
+   2  
+   3: import BannerPage from "./banner/banner.page";
+   4: import BannerCreate from "./banner/banner-create.page";
+   5: import BannerEdit from "./banner/banner-edit.page";
+   6  
+
+  27  // import UserProfile from "./users.profile";
+  28: // import UserUpdate from "./banner/user.update";
+  29: // import Uploads from "./banner/uploads.pagcategory
+  30  
+
+  34  
+  35:     BannerPage,
+  36:     BannerCreate,
+  37:     BannerEdit,
+  38  
+
+ecom-web/src/pages/cms/admin/banner/banner-create.page.js:
+   4  import { CreateLabel } from "../../../../services/label.service";
+   5: import { BannerForm } from "./banner-form.component";
+   6  const default_value = {
+
+  10      image: "",
+  11:     type: "banner"
+  12  }
+  13: const BannerCreate = ()=>{
+  14      const navigate = useNavigate();
+
+  20                  toast.success(response.msg);
+  21:                 navigate("/admin/banner");
+  22              }
+
+  36  
+  37:         <AdminBreadCrumb  type="Banner" opt="Create"/>
+  38  
+
+  40              <div className="card-body">
+  41:                <BannerForm 
+  42                 defaultData={default_value}
+
+  50  }
+  51: export default BannerCreate;
+
+ecom-web/src/pages/cms/admin/banner/banner-edit.page.js:
+   4  import { getLabelById, UpdateLabel } from "../../../../services/label.service";
+   5: import { BannerForm } from "./banner-form.component";
+   6  import { useCallback, useEffect } from "react";
+
+  12      image: "",
+  13:     type: "banner"
+  14  }
+  15: const BannerEdit = ()=>{
+  16      const params = useParams();
+
+  24                  toast.success(response.msg);
+  25:                 navigate("/admin/banner");
+  26              }
+
+  34      }
+  35:     const getBannerDetail = useCallback(async () =>{
+  36          try{
+
+  49      useEffect(()=>{
+  50:         getBannerDetail()
+  51:     },[getBannerDetail])
+  52  
+
+  56  
+  57:         <AdminBreadCrumb  type="Banner" opt="Edit"/>
+  58  
+
+  60              <div className="card-body">
+  61:                <BannerForm 
+  62                 defaultData={data}
+
+  70  }
+  71: export default BannerEdit;
+
+ecom-web/src/pages/cms/admin/banner/banner-form.component.js:
+   6  
+   7: export const BannerForm = ({defaultData,handleSubmit}) => {
+   8      const validationSchema = Yup.object().shape({
+
+  38                              name="title"
+  39:                             placeholder="Enter Banner Title"
+  40                              required={true}
+
+  55                              name="link"
+  56:                             placeholder="Enter Banner Link"
+  57                              required={true}
+
+ecom-web/src/pages/cms/admin/banner/banner.page.js:
+  13  
+  14: const BannerPage = () => {
+  15:     const deleteBanner = async (id)=>{
+  16          try{
+
+  19                  toast.success(response.msg)
+  20:                 getAllBanners()
+  21              }
+
+  47              name: 'Action',
+  48:             selector: row => <ActionButtons id={row._id} onDeleteClick={deleteBanner} updatePath = {`/admin/banner/`+row._id} />,
+  49          },
+  50      ];
+  51:     const getAllBanners = async ()=>{
+  52          try{
+  53:             let response = await getLabelByType('banner');
+  54:             // console.log("banner response:",response);
+  55             if(response.status){
+
+  67      useEffect(()=>{
+  68:         getAllBanners()
+  69      },[])
+
+  72              <div className="container-fluid px-4">
+  73:              <AdminBreadCrumb createUrl={"/admin/banner/create"} type={"Banner"} opt={"Listing"}/>
+  74                  <Row>
+
+  87  }
+  88: export default BannerPage;
+
+ecom-web/src/pages/cms/admin/brand/brand.page.js:
+  49              let response = await getLabelByType('brand');
+  50:             // console.log("banner response:",response);
+  51             if(response.status){
+
+ecom-web/src/pages/cms/admin/category/category-form.component.js:
+  72              let response = await getLabelByType('brand');
+  73:             // console.log("banner response:",response);
+  74              let brands = response.result.map((item)=>{
+
+ecom-web/src/pages/cms/admin/category/category.page.js:
+  53              let response = await getCategoryByType('category');
+  54:             // console.log("banner response:",response);
+  55             if(response.status){
+
+ecom-web/src/pages/cms/admin/order/order.page.js:
+  100              let response = await getOrderByType('all');
+  101:             // console.log("banner response:",response);
+  102              if (response.status) {
+
+ecom-web/src/pages/cms/admin/product/product-create-form.component.js:
+  79              let response = await getLabelByType('brand');
+  80:             // console.log("banner response:",response);
+  81              let brands = response.result.map((item) => {
+
+ecom-web/src/pages/cms/admin/product/product-form.component.js:
+  81              let response = await getLabelByType('brand');
+  82:             // console.log("banner response:",response);
+  83              let brands = response.result.map((item) => {
+
+ecom-web/src/pages/front/home.page.js:
+  12  const HomePage = () => {
+  13:     let [banners, setBanners] = useState();
+  14      let [cats, setCats] = useState();
+
+  16  
+  17:     let getAllBanners = async () => {
+  18:         let result = await getLabelByType('banner');
+  19          if (result) {
+  20:             let all_active_banners = result.result.filter((item) => item.status === 'active');
+  21:             setBanners(all_active_banners);
+  22          }
+
+  43      useEffect(() => {
+  44:         getAllBanners();
+  45          getAllCategories();
+
+  51              <SliderComponent
+  52:                 data={banners}
+  53                  type="label"
+
+ecom-web/src/router/route.js:
+  96  
+  97:                         <Route path = "banner" element={<AdminPages.BannerPage/>}/>
+  98:                         <Route path="banner/create" element={<AdminPages.BannerCreate/>}/>
+  99:                         <Route path="banner/:id" element={<AdminPages.BannerEdit/>}/>
+  100  

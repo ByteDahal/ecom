@@ -1,0 +1,97 @@
+# Query: price
+# ContextLines: 1
+
+29 results - 12 files
+
+api/app/controllers/product.controller.js:
+   24              data.slug = slugify(data.title.toLowerCase());
+   25:             data.after_discount = data.price - data.price * data.discount / 100;
+   26  
+
+  109              // data.slug = slugify(data.title.toLowerCase());
+  110:             data.after_discount = data.price - data.price * data.discount / 100;
+  111  
+
+api/app/models/product.model.js:
+  18      }],
+  19:     price: {
+  20          type: Number,
+
+api/app/services/product.service.js:
+  7  
+  8:         if(!data.price) {
+  9:             errMsg.price = "Product Price is required";
+  10          }
+
+ecom-web/src/component/front/single-product-view/single-product-view.component.js:
+  68                                  data.discount && <del className="text-danger px-3">
+  69:                                 <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={data.price} prefix="JPY. " />
+  70  
+
+ecom-web/src/pages/cms/admin/order/order-edit.page.js:
+  14      brand:{}, 
+  15:     price:0,
+  16      discount:0,
+
+ecom-web/src/pages/cms/admin/product/product-create-form.component.js:
+  236                  </Form.Group>
+  237:                 <Form.Group className="row mb-3" controlId="price">
+  238:                     <Form.Label className="col-sm-3">Price: </Form.Label>
+  239                      <Col sm={9}>
+
+  241                              type="number"
+  242:                             name="price"
+  243:                             placeholder="Enter Product Price"
+  244                              required={true}
+
+  246                              min={0}
+  247:                             value={formik.values.price}
+  248                              onChange={formik.handleChange}
+
+  250                          {
+  251:                             formik.errors.price && <em className="text-danger">{formik.errors.price}</em>
+  252                          }
+
+ecom-web/src/pages/cms/admin/product/product-create.page.js:
+  14      brand:null, 
+  15:     price:0,
+  16      discount:0,
+
+ecom-web/src/pages/cms/admin/product/product-edit.page.js:
+  14      brand:{}, 
+  15:     price:0,
+  16      discount:0,
+
+ecom-web/src/pages/cms/admin/product/product-form.component.js:
+  255                  </Form.Group>
+  256:                 <Form.Group className="row mb-3" controlId="price">
+  257:                     <Form.Label className="col-sm-3">Price: </Form.Label>
+  258                      <Col sm={9}>
+
+  260                              type="number"
+  261:                             name="price"
+  262:                             placeholder="Enter Product Price"
+  263                              required={true}
+
+  265                              min={0}
+  266:                             value={formik.values.price}
+  267                              onChange={formik.handleChange}
+
+  269                          {
+  270:                             formik.errors.price && <em className="text-danger">{formik.errors.price}</em>
+  271                          }
+
+ecom-web/src/pages/cms/admin/product/product.page.js:
+  41          {
+  42:             name: 'Price',
+  43              selector: row => <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={row.after_discount} prefix="JPY. "/>,
+
+ecom-web/src/pages/front/cart-detail.page.js:
+  26          {
+  27:             name: 'Unit Price',
+  28              selector: row =>  <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={row.after_discount} prefix="JPY " />,
+
+ecom-web/src/pages/front/product-detail.page.js:
+  105                                  data.discount && <del className="text-danger px-3">
+  106:                                 <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={data.price} prefix="JPY. " />
+  107  

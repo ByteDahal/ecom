@@ -1,0 +1,39 @@
+# Query: Npr.
+# ContextLines: 1
+
+8 results - 5 files
+
+ecom-web/src/component/front/single-product-view/single-product-view.component.js:
+  65                          <p className="h6 my-3">
+  66:                             <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={data.after_discount} prefix="JPY. " />
+  67                              {
+  68                                  data.discount && <del className="text-danger px-3">
+  69:                                 <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={data.price} prefix="JPY. " />
+  70  
+
+ecom-web/src/pages/cms/admin/order/order.page.js:
+  86              name: 'Total Amount',
+  87:             selector: row => <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={row.total_amount} prefix="JPY. " />,
+  88          },
+
+ecom-web/src/pages/cms/admin/product/product.page.js:
+  42              name: 'Price',
+  43:             selector: row => <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={row.after_discount} prefix="JPY. "/>,
+  44          },
+
+ecom-web/src/pages/front/cart-detail.page.js:
+  27              name: 'Unit Price',
+  28:             selector: row =>  <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={row.after_discount} prefix="JPY. " />,
+  29          },
+
+  35              name: 'Total',
+  36:             selector: row =><NumericFormat displayType={"text"} thousandSeparator="," defaultValue={row.total} prefix="JPY. " />, 
+  37          },
+
+ecom-web/src/pages/front/product-detail.page.js:
+  102                             <Col>
+  103:                            <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={data.after_discount} prefix="JPY. " />
+  104                              {
+  105                                  data.discount && <del className="text-danger px-3">
+  106:                                 <NumericFormat displayType={"text"} thousandSeparator="," defaultValue={data.price} prefix="JPY. " />
+  107  
